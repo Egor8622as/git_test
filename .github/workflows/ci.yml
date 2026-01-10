@@ -1,13 +1,16 @@
-name: My First CI
+name: CI with Docker
 
 on:
   push:
     branches: [ "master" ]
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Say hello
-        run: echo "CI works!"
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Build Docker image
+        run: docker build -t ci-test .
