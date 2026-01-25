@@ -1,16 +1,18 @@
-name: CI with Docker
+name: Mini Deploy
 
 on:
   push:
     branches: [ "master" ]
 
 jobs:
-  build:
+  deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v3
 
-      - name: Build Docker image
-        run: docker build -t ci-test .
+      - name: Build image
+        run: docker build -t mini-deploy .
+
+      - name: Run container
+        run: docker run mini-deploy

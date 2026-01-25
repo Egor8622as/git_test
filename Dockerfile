@@ -1,2 +1,2 @@
 FROM alpine
-CMD ["echo", "Hello from CI Docker"]
+CMD ["sh", "-c", "echo Service started && sleep 5"]
